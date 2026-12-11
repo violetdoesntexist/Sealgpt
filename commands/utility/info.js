@@ -11,7 +11,7 @@ module.exports = {
         const row = new ActionRowBuilder().addComponents(button);
 
         const embed = new EmbedBuilder()
-            .setThumbnail('https://cdn.hackclub.com/01a15416-00c1-712a-b22e-2d6f072d544a/Picsart_26-10-18_18-41-35-148.jpg')
+            .setThumbnail('https://cdn.hackclub.com/01a265e6-df92-7f72-9697-8caaa3f1be81/Picsart_26-10-15_19-27-28-531.jpg')
             .setTitle('SealGPT by Amelia (@violetdoesntexist)')
             .setDescription('If you enjoy the bot, please star it on GitHub and open issues for any problems you have! :D')
             .setColor(0x5865F2);
