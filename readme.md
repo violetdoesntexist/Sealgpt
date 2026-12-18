@@ -41,8 +41,8 @@ Add tokens to `config.json`:
 
 ```json
 {
-  "token": [DISCORD APP TOKEN],
-  "clientId": [DISCORD CLIENT ID]
+  "token": "DISCORD_APP_TOKEN",
+  "clientId": "DISCORD_CLIENT_ID"
 }
 
 ```

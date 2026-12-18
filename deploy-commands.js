@@ -14,7 +14,25 @@ const sealgptLogo = `
 
 console.log(sealgptLogo);
 const { REST, Routes } = require('discord.js');
-const { clientId, guildId, token } = require('./config.json');
+let clientId;
+let token;
+
+try {
+    ({ clientId, token } = require('./config.json'));
+} catch (error) {
+    if (error.code === 'MODULE_NOT_FOUND') {
+        console.error('Missing config.json. Copy the example configuration and add your bot credentials.');
+    } else {
+        console.error('Could not load config.json:', error);
+    }
+    process.exit(1);
+}
+
+if (!clientId || !token) {
+    console.error('clientId and token must both be set in config.json.');
+    process.exit(1);
+}
+
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -54,6 +72,7 @@ const rest = new REST().setToken(token);
         console.log(` YAYYY BLAP :3 Successfully reloaded ${data.length} application (/) commands.`);
     } catch (error) {
         console.error(error);
+        process.exitCode = 1;
     }
 })();
 console.log("done :3")
