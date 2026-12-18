@@ -17,16 +17,14 @@ const randomEatGifs = [
     "https://cdn.hackclub.com/01a14682-ef8f-73f0-ac71-7ec414deb0c7/f58dWYXj.gif"
 ];
 
-const randomMsg = randomResponses[Math.floor(Math.random() * randomResponses.length)];
-
 module.exports = {
 	data: new SlashCommandBuilder().setName('givefish').setDescription('gives fish to seal'),
     async execute(interaction) {
     const randomFishMsg = randomResponses[Math.floor(Math.random() * randomResponses.length)];
     const randomEatGif = randomEatGifs[Math.floor(Math.random() * randomEatGifs.length)];
-    let index = randomEatGifs.indexOf(randomEatGif) +1 ;
-    let indexline = randomResponses.indexOf(randomFishMsg) +1 ;
-    embed = new EmbedBuilder()
+    const index = randomEatGifs.indexOf(randomEatGif) + 1;
+    const indexline = randomResponses.indexOf(randomFishMsg) + 1;
+    const embed = new EmbedBuilder()
         .setImage(randomEatGif)
         .setTitle(randomFishMsg)
         .setColor("Aqua")

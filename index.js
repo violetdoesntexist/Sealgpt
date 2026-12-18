@@ -16,13 +16,30 @@ console.log(sealgptLogo);
 const fs = require('node:fs');
 const path = require('node:path');
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
-const { token } = require('./config.json');
+let token;
+
+try {
+    ({ token } = require('./config.json'));
+} catch (error) {
+    if (error.code === 'MODULE_NOT_FOUND') {
+        console.error('Missing config.json. Copy the example configuration and add your bot token.');
+    } else {
+        console.error('Could not load config.json:', error);
+    }
+    process.exit(1);
+}
+
+if (!token || typeof token !== 'string' || token.trim() === '') {
+    console.error('The bot token is missing from config.json.');
+    process.exit(1);
+}
 
 // --- Updated Intents ---
 const client = new Client({ 
     intents: [
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMessages, // Required to receive message events
+        GatewayIntentBits.MessageContent,
     ] 
 });
 
@@ -59,4 +76,7 @@ for (const file of eventFiles) {
     }
 }
 console.log("logging in :3")
-client.login(token);
+client.login(token).catch((error) => {
+    console.error('Failed to log in:', error);
+    process.exit(1);
+});

@@ -31,8 +31,8 @@ module.exports = {
     async execute(interaction) {
     const randomHugGif = randomHugGifs[Math.floor(Math.random() * randomHugGifs.length)];
     const randomLine = randomLines[Math.floor(Math.random() * randomLines.length)];
-    let index = randomHugGifs.indexOf(randomHugGif) +1 ;
-    let indexline = randomLines.indexOf(randomLine) +1 ;
+    const index = randomHugGifs.indexOf(randomHugGif) + 1;
+    const indexline = randomLines.indexOf(randomLine) + 1;
     const embed = new EmbedBuilder().setImage(randomHugGif)
         .setTitle(randomLine)
         .setColor('LuminousVividPink')

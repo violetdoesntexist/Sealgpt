@@ -18,13 +18,12 @@ const randomGifList = [
     "https://cdn.hackclub.com/01a1549a-e257-7134-9e38-ccff4ad9672d/HUwZSKbXEAE0c-b.gif",
     "https://cdn.hackclub.com/01a1549a-c85a-7f8b-bf62-013cf6757797/ezgif-840d5e119c645228.gif"
 ];
-const randomMsg = randomGifList[Math.floor(Math.random() * randomGifList.length)];
 
 module.exports = {
 	data: new SlashCommandBuilder().setName('gif').setDescription('random seal gif :3'),
     async execute(interaction) {
     const randomSealGif = randomGifList[Math.floor(Math.random() * randomGifList.length)];
-    index = randomGifList.indexOf(randomSealGif) + 1 ;
+    const index = randomGifList.indexOf(randomSealGif) + 1;
     const embed = new EmbedBuilder()
         .setImage(randomSealGif)
         .setTitle("Heres your seal gif!:")
